@@ -1,0 +1,15 @@
+# SHA-256 manifest (available files)
+
+e5474f746b4c25d0e7cf605fa04d1fe21379b892a4c9f396fc6cd7e9e8da0ddd  ARCHIVE-NOTES-ar.md
+aa3f5952e34aa2e983ba18651b8695812487a598a6c7807e98db68ed7873cee7  original-assets-available/Mokn-design-upload.jpeg | JPEG 786x415
+a3d98467f0a070b83ea6b5ebd62766798d7f009b2c6d36692ba1af0e4c24e2c4  original-assets-available/gryffindor-original-upload.jpeg | JPEG 330x425
+fc276124f24739b08f19b064811665b7eadc04ad136aa3f8d98d49aa52ed355f  original-assets-available/gryffindor_crest_refined.png | PNG 896x1152
+51b676812d843735739e4f7ce62418b75d18735698c6a470b221c435bf67846d  original-assets-available/hufflepuff-original-upload.jpeg | JPEG 548x680
+a676995d6b50b4d82034cf6ff4de500a2b45fb5882f968dde4ab29be76c798d9  original-assets-available/hufflepuff_crest_refined.png | PNG 928x1120
+4742473020eb4a8d067bd35634a0e5eae6e1a8298deb2e1ba2f9f8f59fa96df0  original-assets-available/ravenclaw-original-upload.jpeg | JPEG 1149x1398
+5a93b83253b54bb52bff9b7c4265c9f2e9c81fe2dad86a8830918e3826f88163  original-assets-available/ravenclaw_crest_refined.png | PNG 928x1120
+ed799bc417e0401b2bde6ccb3f704f17c08d6e5d4e279dca9fabe8004c6084d8  original-assets-available/slytherin-original-upload.jpeg | JPEG 708x842
+efbb911fb19a8bff6ddd676d7ad60632fa570c9e0b27f5c7b8eec97bb6e901f1  original-assets-available/slytherin_crest_refined.png | PNG 928x1120
+37fd8fb0fa3c97090c236d62cb3666a376f4374a7cf0c0f603bef7132421463a  source/index.html
+0e881c8e61580384dd72421579ab2ae3a04ce782b40de5789ec20dfc23cf695e  source/script.js
+30923f3a1fcaa4463c2652f8f0c2abb7331d60a3c742110180b5e91e200673fa  source/style.css

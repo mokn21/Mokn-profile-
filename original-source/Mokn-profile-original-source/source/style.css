@@ -1,0 +1,1100 @@
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Crimson Text', serif;
+    background: #0a0a0a;
+    color: #e6e6e6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* خلفية سحرية */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    opacity: 0.8;
+    z-index: -2;
+}
+
+/* طبقة تأثيرات سحرية فوق الخلفية */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(255, 105, 180, 0.1) 0%, transparent 50%);
+    animation: magicalGlow 8s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes magicalGlow {
+    0% {
+        opacity: 0.3;
+        filter: hue-rotate(0deg);
+    }
+    50% {
+        opacity: 0.6;
+        filter: hue-rotate(180deg);
+    }
+    100% {
+        opacity: 0.3;
+        filter: hue-rotate(360deg);
+    }
+}
+
+/* كرة السنيتش الذهبية */
+.golden-snitch {
+    position: fixed;
+    width: 35px;
+    height: 35px;
+    z-index: 1000;
+    cursor: pointer;
+    animation: snitchFly 10s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.golden-snitch img {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 15px #ffd700);
+    animation: snitchGlow 2s ease-in-out infinite alternate, wingFlutter 0.8s ease-in-out infinite;
+}
+
+.golden-snitch:hover {
+    transform: scale(1.4);
+    animation-play-state: paused;
+}
+
+/* حركة كرة السنيتش - فوق وتحت */
+@keyframes snitchFly {
+    0% {
+        top: 20%;
+        left: 10%;
+        transform: translateY(0px);
+    }
+    25% {
+        top: 70%;
+        left: 25%;
+        transform: translateY(-30px);
+    }
+    50% {
+        top: 15%;
+        left: 60%;
+        transform: translateY(25px);
+    }
+    75% {
+        top: 80%;
+        left: 85%;
+        transform: translateY(-20px);
+    }
+    100% {
+        top: 25%;
+        left: 95%;
+        transform: translateY(15px);
+    }
+}
+
+/* تأثير رفرفة الأجنحة */
+@keyframes wingFlutter {
+    0%, 100% {
+        transform: scaleX(1);
+    }
+    50% {
+        transform: scaleX(1.15);
+    }
+}
+
+/* توهج السنيتش */
+@keyframes snitchGlow {
+    0% {
+        filter: drop-shadow(0 0 15px #ffd700);
+    }
+    100% {
+        filter: drop-shadow(0 0 25px #ffd700) drop-shadow(0 0 35px #ffaa00);
+    }
+}
+
+/* تأثير الخط الذهبي خلف السنيتش */
+.snitch-trail {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, #ffd700 0%, rgba(255, 215, 0, 0.8) 30%, rgba(255, 215, 0, 0.4) 60%, transparent 100%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 999;
+    animation: trailFade 3s ease-out forwards;
+    box-shadow: 0 0 15px #ffd700, 0 0 25px rgba(255, 215, 0, 0.6);
+}
+
+@keyframes trailFade {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+}
+
+/* الحاوي الرئيسي */
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* قسم الملف الشخصي */
+.profile-section {
+    text-align: center;
+    margin-bottom: 40px;
+    background: rgba(26, 26, 46, 0.9);
+    border: 2px solid #8B4513;
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(139, 69, 19, 0.3);
+}
+
+.profile-image-container {
+    margin-bottom: 20px;
+}
+
+.magical-border {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: #000000;
+    padding: 4px;
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #1a1a2e;
+}
+
+/* حاوي الاسم مع العصا والقبعة */
+.profile-name-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.profile-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    color: #8B4513;
+    text-shadow: none;
+    margin: 0;
+    position: relative;
+}
+
+/* العصا السحرية */
+.magic-wand {
+    cursor: pointer;
+    position: relative;
+    width: 60px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    order: 1; /* تضع العصا على اليمين */
+}
+
+.wand-image {
+    width: 50px;
+    height: auto;
+    filter: drop-shadow(0 0 8px #8B4513);
+    transition: all 0.3s ease;
+}
+
+.wand-glow {
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, #ffd700 0%, rgba(255, 215, 0, 0.8) 30%, transparent 70%);
+    border-radius: 50%;
+    animation: wandGlow 2s ease-in-out infinite alternate;
+    opacity: 0.8;
+}
+
+@keyframes wandGlow {
+    0% {
+        box-shadow: 0 0 5px #ffd700;
+        transform: translateY(-50%) scale(1);
+    }
+    100% {
+        box-shadow: 0 0 15px #ffd700, 0 0 25px rgba(255, 215, 0, 0.6);
+        transform: translateY(-50%) scale(1.2);
+    }
+}
+
+.magic-wand:hover .wand-image {
+    filter: drop-shadow(0 0 15px #8B4513);
+    transform: scale(1.1);
+}
+
+/* قبعة الفرز */
+.sorting-hat {
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 8px #8B4513);
+    transition: all 0.3s ease;
+    order: -1; /* تضع القبعة على اليسار */
+}
+
+.sorting-hat:hover {
+    filter: drop-shadow(0 0 15px #8B4513);
+    transform: scale(1.1);
+}
+
+/* عداد نقاط البيت */
+.house-points-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 15px 0;
+    padding: 12px 20px;
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid #8B4513;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.current-house {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.house-crest-small {
+    width: 25px;
+    height: 25px;
+    filter: drop-shadow(0 0 5px rgba(139, 69, 19, 0.5));
+}
+
+.current-house span {
+    color: #e6e6e6;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.points-counter {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.points-label {
+    color: #8B4513;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+#currentPoints {
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-description {
+    color: #cccccc;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* قسم الروابط */
+.links-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.link-item {
+    display: flex;
+    align-items: center;
+    background: rgba(26, 26, 46, 0.9);
+    border: 2px solid transparent;
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.link-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.link-item:hover::before {
+    left: 100%;
+}
+
+/* شعارات البيوت */
+.house-crest {
+    margin-left: 15px;
+    min-width: 40px;
+}
+
+.house-image {
+    width: 35px;
+    height: 35px;
+    filter: drop-shadow(0 0 8px rgba(139, 69, 19, 0.5));
+    transition: all 0.3s ease;
+}
+
+.link-item:hover .house-image {
+    filter: drop-shadow(0 0 15px rgba(139, 69, 19, 0.8));
+    transform: scale(1.1);
+}
+
+/* ألوان البيوت */
+.link-item[data-house="gryffindor"] {
+    border-color: #740001;
+    box-shadow: 0 0 20px rgba(116, 0, 1, 0.3);
+}
+
+.link-item[data-house="gryffindor"]:hover {
+    border-color: #ffd700;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    transform: translateY(-5px);
+}
+
+.link-item[data-house="ravenclaw"] {
+    border-color: #0e1a40;
+    box-shadow: 0 0 20px rgba(14, 26, 64, 0.3);
+}
+
+.link-item[data-house="ravenclaw"]:hover {
+    border-color: #946b2d;
+    box-shadow: 0 0 30px rgba(148, 107, 45, 0.5);
+    transform: translateY(-5px);
+}
+
+.link-item[data-house="slytherin"] {
+    border-color: #1a472a;
+    box-shadow: 0 0 20px rgba(26, 71, 42, 0.3);
+}
+
+.link-item[data-house="slytherin"]:hover {
+    border-color: #aaaaaa;
+    box-shadow: 0 0 30px rgba(170, 170, 170, 0.5);
+    transform: translateY(-5px);
+}
+
+.link-item[data-house="hufflepuff"] {
+    border-color: #ecb939;
+    box-shadow: 0 0 20px rgba(236, 185, 57, 0.3);
+}
+
+.link-item[data-house="hufflepuff"]:hover {
+    border-color: #372e29;
+    box-shadow: 0 0 30px rgba(55, 46, 41, 0.5);
+    transform: translateY(-5px);
+}
+
+.link-icon {
+    font-size: 2rem;
+    margin-left: 20px;
+    color: #8B4513;
+    min-width: 50px;
+    text-align: center;
+}
+
+.link-content {
+    flex: 1;
+}
+
+.link-text {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.link-description {
+    display: block;
+    font-size: 0.9rem;
+    color: #cccccc;
+    font-style: italic;
+}
+
+/* التذييل */
+.footer {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.house-points {
+    background: rgba(26, 26, 46, 0.9);
+    border: 2px solid #8B4513;
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.points-text {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    color: #8B4513;
+    margin-bottom: 15px;
+    text-shadow: none;
+}
+
+.house-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.house-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: none;
+}
+
+.house-btn.gryffindor {
+    background: linear-gradient(45deg, #740001, #ae0001);
+    color: #ffd700;
+}
+
+.house-btn.slytherin {
+    background: linear-gradient(45deg, #1a472a, #2a623d);
+    color: #aaaaaa;
+}
+
+.house-btn.ravenclaw {
+    background: linear-gradient(45deg, #0e1a40, #222f5b);
+    color: #946b2d;
+}
+
+.house-btn.hufflepuff {
+    background: linear-gradient(45deg, #ecb939, #f4ca64);
+    color: #372e29;
+}
+
+.house-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(139, 69, 19, 0.5);
+}
+
+/* الجسيمات السحرية */
+.magical-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.magical-particles::before,
+.magical-particles::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle, #8B4513 0%, #ff6b6b 50%, transparent 100%);
+    border-radius: 50%;
+    animation: sparkle 4s infinite;
+}
+
+.magical-particles::before {
+    top: 15%;
+    left: 8%;
+    animation-delay: 0s;
+}
+
+.magical-particles::after {
+    top: 70%;
+    right: 12%;
+    animation-delay: 2s;
+}
+
+@keyframes sparkle {
+    0%, 100% { 
+        opacity: 0; 
+        transform: scale(0) rotate(0deg); 
+    }
+    25% { 
+        opacity: 1; 
+        transform: scale(1.5) rotate(90deg); 
+    }
+    50% { 
+        opacity: 0.8; 
+        transform: scale(1) rotate(180deg); 
+    }
+    75% { 
+        opacity: 1; 
+        transform: scale(1.2) rotate(270deg); 
+    }
+}
+
+/* الغبار السحري */
+.magical-dust {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.dust-particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+    border-radius: 50%;
+    animation: dustFloat 15s linear infinite;
+}
+
+@keyframes dustFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(0deg);
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) rotate(360deg);
+    }
+}
+
+/* الشموع العائمة */
+.floating-candles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.candle {
+    position: absolute;
+    width: 8px;
+    height: 40px;
+    background: linear-gradient(to bottom, #8B4513 0%, #A0522D 100%);
+    border-radius: 4px 4px 0 0;
+    animation: candleFloat 8s ease-in-out infinite;
+}
+
+.candle::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, #ff6b35 0%, #f7931e 50%, transparent 100%);
+    border-radius: 50%;
+    animation: flameFlicker 1.5s ease-in-out infinite alternate;
+}
+
+.candle-1 {
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.candle-2 {
+    top: 20%;
+    right: 8%;
+    animation-delay: 2s;
+}
+
+.candle-3 {
+    top: 60%;
+    left: 3%;
+    animation-delay: 4s;
+}
+
+.candle-4 {
+    top: 70%;
+    right: 5%;
+    animation-delay: 6s;
+}
+
+@keyframes candleFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes flameFlicker {
+    0% {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+/* تأثيرات التعويذة */
+.spell-effect {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle, #ff6b6b 0%, #4ecdc4 50%, #45b7d1 100%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1001;
+    animation: travelToName 1s ease-out forwards;
+}
+
+@keyframes travelToName {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(calc(var(--end-x) * 0.5), calc(var(--end-y) * 0.5)) scale(1.5);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(var(--end-x), var(--end-y)) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* تأثير التوهج السحري على الاسم */
+.profile-name.magical-glow {
+    animation: nameGlow 2s ease-in-out;
+    color: #ffd700;
+    text-shadow: 0 0 20px #ffd700, 0 0 30px #ffaa00, 0 0 40px #ff6b6b;
+}
+
+@keyframes nameGlow {
+    0%, 100% {
+        color: #8B4513;
+        text-shadow: none;
+    }
+    25% {
+        color: #ffd700;
+        text-shadow: 0 0 15px #ffd700, 0 0 25px #ffaa00;
+    }
+    50% {
+        color: #ff6b6b;
+        text-shadow: 0 0 20px #ff6b6b, 0 0 30px #4ecdc4;
+    }
+    75% {
+        color: #4ecdc4;
+        text-shadow: 0 0 25px #4ecdc4, 0 0 35px #45b7d1;
+    }
+}
+
+/* تأثيرات الحركة للعصا */
+@keyframes riseAndPoint {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(4deg);
+    }
+    100% {
+        transform: translateY(-3px) rotate(2deg);
+    }
+}
+
+/* النوافذ المنبثقة */
+.snitch-popup, .house-modal, .quiz-modal, .copy-confirmation {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border: 3px solid #8B4513;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    z-index: 10000;
+    box-shadow: 0 0 50px rgba(139, 69, 19, 0.5);
+    max-width: 400px;
+    width: 90%;
+}
+
+.snitch-popup h3, .house-modal h3, .quiz-modal h3, .copy-confirmation h3 {
+    color: #8B4513;
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.snitch-popup p, .house-modal p, .quiz-modal p, .copy-confirmation p {
+    color: #e6e6e6;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.snitch-popup button, .house-modal button, .quiz-modal button, .copy-confirmation button {
+    background: linear-gradient(45deg, #8B4513, #A0522D);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    font-size: 1rem;
+    margin: 5px;
+}
+
+.snitch-popup button:hover, .house-modal button:hover, .quiz-modal button:hover, .copy-confirmation button:hover {
+    transform: scale(1.05);
+}
+
+/* الرسوم المتحركة للنوافذ المنبثقة */
+@keyframes popupAppear {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes popupDisappear {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+}
+
+/* إشعارات النسخ */
+.copy-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(45deg, #ffd700, #ffaa00);
+    color: #1a1a2e;
+    padding: 15px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    z-index: 10000;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+    max-width: 300px;
+    text-align: center;
+}
+
+@keyframes slideIn {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* تأثيرات الاحتفال */
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@keyframes sparkleEffect {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5) rotate(180deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) rotate(360deg);
+    }
+}
+
+/* تأثيرات النقر على الروابط */
+@keyframes linkClick {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* تأثيرات التعويذات */
+@keyframes spellTrail {
+    0% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(3) rotate(360deg);
+    }
+}
+
+@keyframes particleFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg);
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) rotate(360deg);
+    }
+}
+
+/* تحريك العصا السحرية بلطف */
+@keyframes subtleWandCast {
+    0% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(4deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+/* تأثير ظهور النقاط */
+@keyframes pointsPopup {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    20% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+    80% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8) translateY(-50px);
+    }
+}
+
+/* تجاوب الموقع */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .profile-name-container {
+        gap: 15px;
+    }
+    
+    .profile-name {
+        font-size: 1.5rem;
+    }
+    
+    .magic-wand {
+        width: 90px;
+        height: 35px;
+    }
+    
+    .wand-image {
+        width: 80px;
+    }
+    
+    .sorting-hat {
+        width: 55px;
+        height: 55px;
+    }
+    
+    .link-item {
+        padding: 15px;
+    }
+    
+    .house-image {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .link-icon {
+        font-size: 1.5rem;
+        min-width: 40px;
+    }
+    
+    .link-text {
+        font-size: 1.1rem;
+    }
+    
+    .house-buttons {
+        gap: 8px;
+    }
+    
+    .house-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+}
+
+
+
+
+
+/* تأثير توهج الاسم الجديد */
+.profile-name.magical-glow {
+    animation: magical-text-glow 2s ease-in-out;
+}
+
+@keyframes magical-text-glow {
+    0% {
+        text-shadow: 0 0 5px #ffd700, 0 0 10px #ffd700, 0 0 15px #ffd700, 0 0 20px #ffae00, 0 0 30px #ffae00, 0 0 40px #ffae00, 0 0 55px #ffae00, 0 0 75px #ffae00;
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        text-shadow: 0 0 10px #ffd700, 0 0 20px #ffd700, 0 0 30px #ffd700, 0 0 40px #ffae00, 0 0 50px #ffae00, 0 0 60px #ffae00, 0 0 70px #ffae00, 0 0 80px #ffae00;
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    75% {
+        text-shadow: 0 0 5px #ffd700, 0 0 10px #ffd700, 0 0 15px #ffd700, 0 0 20px #ffae00, 0 0 30px #ffae00, 0 0 40px #ffae00, 0 0 55px #ffae00, 0 0 75px #ffae00;
+        transform: scale(1.02);
+        opacity: 0.5;
+    }
+    100% {
+        text-shadow: none; /* Remove the glow effect */
+        transform: scale(1);
+        opacity: 1; /* Keep the name visible */
+    }
+}
+
+.spell-trail {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background-color: #ffd700;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    animation: spell-trail-animation 1s ease-out;
+}
+
+@keyframes spell-trail-animation {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+
+
