@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روابطي السحرية - عالم هاري بوتر</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- كرة السنيتش الذهبية -->
+    <div class="golden-snitch" id="goldenSnitch">
+        <img src="golden_snitch_transparent.svg" alt="كرة السنيتش الذهبية">
+    </div>
+    
+    <!-- التأثيرات السحرية -->
+    <div class="magical-particles"></div>
+    <div class="magical-dust"></div>
+    <div class="spell-effects"></div>
+    
+    <!-- الشموع العائمة -->
+    <div class="floating-candles">
+        <div class="candle candle-1"></div>
+        <div class="candle candle-2"></div>
+        <div class="candle candle-3"></div>
+        <div class="candle candle-4"></div>
+    </div>
+
+    <div class="container">
+        <main class="main-content">
+            <div class="profile-section">
+                <div class="profile-image-container">
+                    <div class="magical-border">
+                        <img src="profile.jpg" alt="الصورة الشخصية" class="profile-image">
+                    </div>
+                </div>
+                <div class="profile-name-container">
+                    <div class="magic-wand" onclick="castSpellOnName()">
+                        <img src="hermione_wand_new.svg" alt="Hermione's Wand" class="wand-image">
+                        <div class="wand-glow"></div>
+                    </div>
+                    <h2 class="profile-name">Mokn</h2>
+                    <img src="sorting_hat.svg" alt="قبعة الفرز" class="sorting-hat" onclick="startSortingQuiz()">
+                </div>
+                
+                <!-- عداد نقاط البيت -->
+                <div class="house-points-display" id="housePointsDisplay" style="display: none;">
+                    <div class="current-house">
+                        <img id="currentHouseCrest" src="" alt="شعار البيت" class="house-crest-small">
+                        <span id="currentHouseName">لم يتم الفرز بعد</span>
+                    </div>
+                    <div class="points-counter">
+                        <span class="points-label">النقاط:</span>
+                        <span id="currentPoints">0</span>
+                    </div>
+                </div>
+                
+
+            </div>
+
+            <div class="links-section">
+                <div class="link-item" data-house="gryffindor">
+                    <div class="house-crest">
+                        <img src="gryffindor_crest.png" alt="جريفندور" class="house-image">
+                    </div>
+                    <div class="link-icon">
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-text">TikTok</span>
+                        <span class="link-description">مقاطع سحرية قصيرة</span>
+                    </div>
+                </div>
+
+                <div class="link-item" data-house="ravenclaw">
+                    <div class="house-crest">
+                        <img src="ravenclaw_crest.png" alt="رافنكلو" class="house-image">
+                    </div>
+                    <div class="link-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-text">Instagram</span>
+                        <span class="link-description">ألبوم الصور السحرية</span>
+                    </div>
+                </div>
+
+                <div class="link-item" data-house="slytherin">
+                    <div class="house-crest">
+                        <img src="slytherin_crest.png" alt="سليذرين" class="house-image">
+                    </div>
+                    <div class="link-icon">
+                        <i class="fab fa-discord"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-text">Discord</span>
+                        <span class="link-description">قاعة المحادثات السحرية</span>
+                    </div>
+                </div>
+
+                <div class="link-item" data-house="hufflepuff">
+                    <div class="house-crest">
+                        <img src="hufflepuff_crest.png" alt="هافلباف" class="house-image">
+                    </div>
+                    <div class="link-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-text">Sony</span>
+                        <span class="link-description">عالم الألعاب السحرية</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="house-points">
+                <span class="points-text">⭐ سحر هوجوارتس ⭐</span>
+                <div class="house-buttons">
+                    <button class="house-btn gryffindor">جريفندور</button>
+                    <button class="house-btn slytherin">سليذرين</button>
+                    <button class="house-btn ravenclaw">رافنكلو</button>
+                    <button class="house-btn hufflepuff">هافلباف</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
