@@ -61,6 +61,9 @@ function handleLinkClick(linkText) {
             // فقط طلب إذن النسخ بدون فتح رابط
             showCopyConfirmation("Moay-12", "Sony");
             break;
+        case "ORION TASK":
+            window.open("https://orion-task.mokn.space", "_blank", "noopener,noreferrer");
+            break;
     }
 }
 
