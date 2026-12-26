@@ -112,17 +112,16 @@
                     </div>
                 </div>
 
-                <div class="link-item" data-house="orion">
+                <div class="link-item orion-apps-entry" data-house="orion" role="button" tabindex="0" aria-label="فتح تطبيقات أوريون">
                     <div class="house-crest">
-                        <i class="fas fa-list-check house-image" aria-hidden="true"></i>
+                        <i class="fas fa-wand-magic-sparkles house-image" aria-hidden="true"></i>
                     </div>
-                    <div class="link-icon">
-                        <i class="fas fa-calendar-check"></i>
-                    </div>
+                    <div class="link-icon"><i class="fas fa-grip"></i></div>
                     <div class="link-content">
-                        <span class="link-text">ORION TASK</span>
-                        <span class="link-description">مساحة تنظيم المهام والجداول</span>
+                        <span class="link-text">ORION APPS</span>
+                        <span class="link-description">بوابة تطبيقات أوريون السحرية</span>
                     </div>
+                    <i class="fas fa-chevron-left orion-entry-arrow" aria-hidden="true"></i>
                 </div>
             </div>
         </main>
@@ -140,7 +139,66 @@
         </footer>
     </div>
 
+
+        <section class="orion-apps-page" id="orionAppsPage" aria-hidden="true">
+            <div class="orion-apps-shell">
+                <button class="orion-back-button" id="orionAppsBack" type="button"><i class="fas fa-arrow-right"></i> العودة إلى موكن</button>
+                <div class="orion-apps-heading">
+                    <div class="orion-emblem"><i class="fas fa-wand-sparkles"></i></div>
+                    <p class="orion-eyebrow">THE WIZARDING WORLD OF MOKN</p>
+                    <h1>ORION APPS</h1>
+                    <p>اختر تطبيقك من بوابة أوريون</p>
+                </div>
+                <div class="orion-apps-grid">
+                    <a class="orion-app-card subtitle-card" href="orion-subtitle.ipa" download>
+                        <img src="gryffindor_crest.png" alt="" class="orion-app-crest">
+                        <span class="orion-app-kicker">MAGICAL INSTALLATION</span>
+                        <strong>ORION SUBTITLE</strong>
+                        <span class="orion-app-description">تطبيق أوريون للترجمة النصية — تحميل IPA</span>
+                        <span class="orion-app-action"><i class="fas fa-download"></i> تحميل IPA</span>
+                    </a>
+                    <a class="orion-app-card task-card" href="https://orion-task.mokn.space" target="_blank" rel="noopener noreferrer">
+                        <img src="ravenclaw_crest.png" alt="" class="orion-app-crest">
+                        <span class="orion-app-kicker">YOUR PRODUCTIVITY MAGIC</span>
+                        <strong>ORION TASK</strong>
+                        <span class="orion-app-description">مساحة تنظيم المهام والجداول</span>
+                        <span class="orion-app-action"><i class="fas fa-arrow-up-right-from-square"></i> فتح التطبيق</span>
+                    </a>
+                </div>
+                <p class="orion-apps-footnote"><i class="fas fa-star"></i> المزيد من تطبيقات أوريون قريباً</p>
+            </div>
+        </section>
+
     <script src="script.js"></script>
+    <script>
+    (() => {
+        const entry = document.querySelector('.orion-apps-entry');
+        const page = document.getElementById('orionAppsPage');
+        const back = document.getElementById('orionAppsBack');
+        const openPage = () => {
+            page.classList.add('is-open');
+            page.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('orion-apps-open');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        const closePage = () => {
+            page.classList.remove('is-open');
+            page.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('orion-apps-open');
+        };
+        entry.addEventListener('click', openPage);
+        entry.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openPage();
+            }
+        });
+        back.addEventListener('click', closePage);
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && page.classList.contains('is-open')) closePage();
+        });
+    })();
+    </script>
 </body>
 </html>
 <!-- cloudflare-auto-deploy-test-2026-12-23 -->
